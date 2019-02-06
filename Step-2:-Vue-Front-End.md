@@ -79,3 +79,4 @@ This will make it so we have a simple heading bar at top of each page.
  
 Navigate to Hello.Vue this is where we will be making the majority of our changes.
 If you haven't already I again highly recommend this video series.
+https://www.vuemastery.com/courses/intro-to-vue-js/vue-instance/
