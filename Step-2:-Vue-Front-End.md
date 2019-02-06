@@ -49,3 +49,17 @@ Routes can also have children that lead to other paged futher down the list. We 
 Change the path for hello back to '/'
 
 ## Start Editing Files
+Change the template of your App.vue to look like the following
+
+`<template>`
+  `<div id="app">`
+    `<header>`
+      `<span>Check the how tasty it is!</span>`
+    `</header>`
+    `<main>`
+      `<router-view></router-view>`
+    `</main>`
+  `</div>`
+`</template>`
+
+And Add `background-image: linear-gradient(right,#C4FEF1, #4595DB);` to the header style. 
