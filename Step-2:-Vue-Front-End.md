@@ -72,3 +72,10 @@ Change the template of your App.vue to look like the following
 `</template>`
 
 And Add `background-image: linear-gradient(right,#C4FEF1, #4595DB);` to the header style. 
+
+
+This will make it so we have a simple heading bar at top of each page. 
+
+ 
+Navigate to Hello.Vue this is where we will be making the majority of our changes.
+If you haven't already I again highly recommend this video series.
