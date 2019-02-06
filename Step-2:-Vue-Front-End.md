@@ -7,9 +7,9 @@ Navigate to your vue/src folder and look at the App.vue file.
 This file is the core of your vue app.
 This file is essentially like a HTMl file all of the traditional HTML commands will work in here except you will also find the element router-view. This is a special element that route our components to this app file.  
 ### Important things to note:
-Notice how the entirety of the template is contained in a single element. This is a requirement for all vue components.
-Notice also how the ID of the div is app. This is important, as it is how our vue application will know to use this as our root component, navigate to the main.js file
-You will see this found there
+* Notice how the entirety of the template is contained in a single element. This is a requirement for all vue components.
+* Notice also how the ID of the div is app. This is important, as it is how our vue application will know to use this as our root component, navigate to the main.js file.
+* You will see this found there.
 new Vue({
   el: '#app',
   router,
