@@ -10,11 +10,19 @@ This file is essentially like a HTMl file all of the traditional HTML commands w
 * Notice how the entirety of the template is contained in a single element. This is a requirement for all vue components.
 * Notice also how the ID of the div is app. This is important, as it is how our vue application will know to use this as our root component, navigate to the main.js file.
 * You will see this found there.
+
+
 new Vue({
+
   el: '#app',
+
   router,
+
   render: h => h(App)
+
 })
+
+
 notice how the el contains the Id #app. This gives vue control of everything happening within the element App.
 
 ## Routes
