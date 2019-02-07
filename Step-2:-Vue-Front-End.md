@@ -80,3 +80,56 @@ This will make it so we have a simple heading bar at top of each page.
 Navigate to Hello.Vue this is where we will be making the majority of our changes.
 If you haven't already I again highly recommend this video series.
 https://www.vuemastery.com/courses/intro-to-vue-js/vue-instance/
+Underneath each video is also a text tutorial if that's more your style.
+
+Go ahead and Delete everything within the primary hello div.
+
+put in an image of a scrumptious food at top of the page. I recommend a gif of pie, but any image will due. 
+
+Next create a div that will contain our food nav-bar. inside that div create an <h1> tag.
+
+We are going to use a v-for loop to create a a selection of foods.
+
+Scroll down to the Data () function 
+in its return we want to have a selected food value and an array of foods. 
+
+set selected food to default to 0 like this 
+selectedFood:0
+then create an array of foods like like
+Food:[
+{
+type:...
+ID: ...
+des: ...
+CalCount:...
+taste: ...
+},
+{
+....
+}
+]
+with a few different entries. Ensure there is a comma between selected Food and Food.
+
+back up at the h1 element add 
+
+<h1 v-for="(food, index) in Food"
+         :key="food.Id">
+    {{food.type}}
+</h1>
+
+The v-for creates a for loop that creates a h1 take for each of the the items in the Food array.
+The key value is binded using v-bind:key or shorthanded :key to the Id attribute of vue. This allows for dynamic updates of the key. following that we see what will actually be printed to page {{food.type}} contains the attribute type food.
+
+Save you file and navigate back to the local host. Now you should a list of h1's with each food type you added to the array. 
+go ahead and add this style to clean it up 
+` .food-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+h1 {
+  font-weight: normal;
+  margin: 10px;
+  text-decoration:underline;
+}`
+to the style element at the bottom
