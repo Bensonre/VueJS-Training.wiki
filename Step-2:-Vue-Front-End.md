@@ -114,7 +114,7 @@ back up at the h1 element add
 
 <h1 v-for="(food, index) in Food"
          :key="food.Id">
-    {{food.type}}
+         {{food.type}}
 </h1>
 
 The v-for creates a for loop that creates a h1 take for each of the the items in the Food array.
