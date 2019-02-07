@@ -95,27 +95,41 @@ in its return we want to have a selected food value and an array of foods.
 
 set selected food to default to 0 like this 
 selectedFood:0
-then create an array of foods like like
+
+then create an array of foods like this
+
 Food:[
+
 {
+
 type:...
+
 ID: ...
+
 des: ...
+
 CalCount:...
+
 taste: ...
+
 },
+
 {
+
 ....
+
 }
+
 ]
+
 with a few different entries. Ensure there is a comma between selected Food and Food.
 
 back up at the h1 element add 
 
-<h1 v-for="(food, index) in Food"
+`<h1 v-for="(food, index) in Food"
          :key="food.Id">
          {{food.type}}
-</h1>
+</h1>`
 
 The v-for creates a for loop that creates a h1 take for each of the the items in the Food array.
 The key value is binded using v-bind:key or shorthanded :key to the Id attribute of vue. This allows for dynamic updates of the key. following that we see what will actually be printed to page {{food.type}} contains the attribute type food.
