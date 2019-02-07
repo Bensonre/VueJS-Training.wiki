@@ -136,6 +136,7 @@ The key value is binded using v-bind:key or shorthanded :key to the Id attribute
 
 Save you file and navigate back to the local host. Now you should a list of h1's with each food type you added to the array. 
 go ahead and add this style to clean it up 
+
 `.food-nav {`
 
     `display: flex;`
