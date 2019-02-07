@@ -86,7 +86,7 @@ Go ahead and Delete everything within the primary hello div.
 
 put in an image of a scrumptious food at top of the page. I recommend a gif of pie, but any image will due. 
 
-Next create a div that will contain our food nav-bar. inside that div create an <h1> tag.
+Next create a div that will contain our food nav-bar. inside that div create an h1 tag.
 
 We are going to use a v-for loop to create a a selection of foods.
 
@@ -136,14 +136,19 @@ The key value is binded using v-bind:key or shorthanded :key to the Id attribute
 
 Save you file and navigate back to the local host. Now you should a list of h1's with each food type you added to the array. 
 go ahead and add this style to clean it up 
-` .food-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-h1 {
-  font-weight: normal;
-  margin: 10px;
-  text-decoration:underline;
-}`
+`.food-nav {`
+
+    `display: flex;`
+    `align-items: center;`
+    `justify-content: center;`
+
+  `}`
+
+`h1 {`
+
+  `font-weight: normal;`
+  `margin: 10px;`
+  `text-decoration:underline;`
+
+`}`
 to the style element at the bottom
