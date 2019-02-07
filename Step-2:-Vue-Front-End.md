@@ -126,10 +126,10 @@ with a few different entries. Ensure there is a comma between selected Food and 
 
 back up at the h1 element add 
 
-`<h1 v-for="(food, index) in Food"
-         :key="food.Id">
-         {{food.type}}
-</h1>`
+`<h1 v-for="(food, index) in Food"`
+         `:key="food.Id">`
+         `{{food.type}}`
+`</h1>`
 
 The v-for creates a for loop that creates a h1 take for each of the the items in the Food array.
 The key value is binded using v-bind:key or shorthanded :key to the Id attribute of vue. This allows for dynamic updates of the key. following that we see what will actually be printed to page {{food.type}} contains the attribute type food.
