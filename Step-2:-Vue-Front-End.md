@@ -285,29 +285,29 @@ add a v-model to each of them.
 now add the script tag and  the export default function.
 make it look like the following.
 
-* `<script>`
-*   `export default{`
-*     `name: 'Reviews',`
-*     `data(){`
-*       `return{`
-*         `name: null,`
-*         `review:null,`
-*         `rating:null,`
-*         `errors: []`
-*       `}`
-*     `}`
-*   `},`
-* `methods: {`
-*         `onSubmit(){`
-*               `let productReview = {`
-*                 `name: this.name,`
-*                 `review: this.review,`
-*                 `rating: this.rating`
-*               `}`
-*              `this.name=null`
-*              `this.review= null`
-*              `this.rating= null`
-*         `}`
-*     `}`
-*  
-* `</script>`
+ `<script>`
+   `export default{`
+     `name: 'Reviews',`
+     `data(){`
+       `return{`
+         `name: null,`
+         `review:null,`
+         `rating:null,`
+         `errors: []`
+       `}`
+     `}`
+   `},`
+ `methods: {`
+         `onSubmit(){`
+               `let productReview = {`
+                 `name: this.name,`
+                 `review: this.review,`
+                 `rating: this.rating`
+               `}`
+              `this.name=null`
+              `this.review= null`
+              `this.rating= null`
+         `}`
+     `}`
+  
+ `</script>`
