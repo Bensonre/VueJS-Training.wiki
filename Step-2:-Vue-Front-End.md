@@ -275,3 +275,39 @@ The .lazy forces the Model to wait until a submission event occurs.
 ### Adding another Component
 
 This is looking good. Now we want to add reviews for each food. However, our hello component is getting a little long. 
+
+To do this create a new .Vue file in the components Folder called Reviews.vue
+
+Lets create a Standard form, an input for Name, and review description, a selection drop down for rating and a submit button.
+
+add a v-model to each of them.  
+
+now add the script tag and  the export default function.
+make it look like the following.
+
+* `<script>`
+*   `export default{`
+*     `name: 'Reviews',`
+*     `data(){`
+*       `return{`
+*         `name: null,`
+*         `review:null,`
+*         `rating:null,`
+*         `errors: []`
+*       `}`
+*     `}`
+*   `},`
+* `methods: {`
+*         `onSubmit(){`
+*               `let productReview = {`
+*                 `name: this.name,`
+*                 `review: this.review,`
+*                 `rating: this.rating`
+*               `}`
+*              `this.name=null`
+*              `this.review= null`
+*              `this.rating= null`
+*         `}`
+*     `}`
+*  
+* `</script>`
