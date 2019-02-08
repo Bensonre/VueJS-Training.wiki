@@ -285,7 +285,7 @@ add a v-model to each of them.
 now add the script tag and  the export default function.
 make it look like the following.
 
- `<script>`
+ `<script>
    `export default{`
      `name: 'Reviews',`
      `data(){`
@@ -310,4 +310,4 @@ make it look like the following.
          `}`
      `}`
   
- `</script>`
+ </script>`
