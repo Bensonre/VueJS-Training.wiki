@@ -285,29 +285,77 @@ add a v-model to each of them.
 now add the script tag and  the export default function.
 make it look like the following.
 
- `<script>
+ `<script>`
+
    `export default{`
-     `name: 'Reviews',`
+
+     `name: 'review-form',`
+
      `data(){`
+
        `return{`
+
          `name: null,`
+
          `review:null,`
+
          `rating:null,`
+
          `errors: []`
+
        `}`
+
      `}`
+
    `},`
+
  `methods: {`
+
          `onSubmit(){`
+
                `let productReview = {`
+
                  `name: this.name,`
+
                  `review: this.review,`
+
                  `rating: this.rating`
+
                `}`
+
               `this.name=null`
+
               `this.review= null`
+
               `this.rating= null`
+
          `}`
+
      `}`
   
- </script>`
+ `</script>`
+
+now lets go back to the hello component
+
+We want to put this review component on our page
+
+So in the script we want to import our new component
+
+` import Reviews from './Reviews.vue'`
+
+and add 
+components: {
+      "review-form":Reviews
+}
+under our methods
+
+now if we go back up to our template add the review forms component
+
+`<review-form></review-form>`
+
+before the closing Div
+
+Now check out your page, you should have a new review form at the bottom of the page but all we are doing currently with the review when it is submitted is resetting it back to Null. We want to display this review on the page. 
+
+So lets add another component to display The reviews
+ 
