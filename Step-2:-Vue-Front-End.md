@@ -357,5 +357,111 @@ before the closing Div
 
 Now check out your page, you should have a new review form at the bottom of the page but all we are doing currently with the review when it is submitted is resetting it back to Null. We want to display this review on the page. 
 
-So lets add another component to display The reviews
+So lets add another component to display The reviews called ReviewsList
+
+
+ Simply create an Unordered list with a V-for: Loop. If you want you can adds a v-if and v-esle for weather or not to display the reviews based of if there are any yet. And in that list Access the name, review and rating. It should look something like this
  
+<template>
+<div>
+        <ul v-if="FoodReview.length">
+            <li v-for="(review, index) in FoodReview" :key=index>
+         <div>Name: {{review.name}}</div>
+         <div>Review: {{review.review}}</div>
+         <div>Rating: {{review.rating}}</div>
+            </li>
+        </ul>
+        <div v-else>No Reviews Yet!</div>
+</div>
+</template>
+
+Now we have to get the reviews passed in as a prop from the parent prop. 
+in the script tag we need to add a props object. that contains all the props that will be passed in. with something like this. 
+
+<script>
+  export default{
+    name: 'review-list',
+    props:{
+        FoodReview: {
+          type: Array
+        }
+    }
+  }
+</script>
+
+We can also if we desire add other tags other than Array to specify more things about FoodReview like making it required with required: true or many other options. 
+
+No we are expecting to receive a prop from the parent but we haven't set up this child to receive anything from the parent yet. 
+
+Go back hello.vue and add the new component as we did before with the review-form. except this time include
+:FoodReview in the tag like so:
+
+<review-list :FoodReviews="currFood.reviews"></review-list>
+
+with this we are binding the prop FoodReviews to the reviews in the current food.
+
+Now on each of the Foods in the return section add reviews: [] like so 
+
+Food: [
+
+        {
+
+          ....
+
+          reviews: []
+
+        },
+
+        .
+        .
+        .
+
+     ]
+
+Now each food will have a review section that can be passed as a prop.
+
+Now we need to ensure that the Hello component receives the reviews when submitted. Go back the Reviews.vue file. We need the information to move back up to its parent. We can do this with the $emit directive this will "Emit" or send the information back up to the parent of the component calling it. 
+
+onSubmit(){
+
+            if (this.name && this.review && this.rating){
+
+              let productReview = {
+
+                name: this.name,
+
+                review: this.review,
+
+                rating: this.rating
+
+              }
+
+                _this.$emit('review-submitted', productReview)_
+
+                this.name=null
+
+                this.review= null
+
+                this.rating= null
+
+                ...
+
+}
+
+Now that this will be emitting the product review we need to make sure it is received by its parent. 
+
+On the review-form add @ or v-on: review-submitted="updateReview" to the Tag like so 
+
+<review-form @review-submitted="updateReview"></review-form>
+
+this will call the function updateReview when we submit the review from the review-form component. Now lets create the updateReview function in methods.
+
+ updateReview: function (productReview) {
+
+             this.Food[this.selectedFood].reviews.push(productReview)
+
+       }
+
+Now the page should be able to update with each new review. Go ahead and run the application an check to see that this is true.
+
+Now as a challenge make it so the User can delete a review. Refactor where you deem necessary. Also Add something to prevent bad submissions from the Reviews forms. Once this is complete move on to step 3.   
