@@ -6,9 +6,9 @@ First things first we need something to send our Http requests to our our the Ap
 
 Now create a new APi.js file in the src folder and paste the following
 
-`import Vue from 'vue'`
+``import Vue from 'vue'`
 
-`import axios from 'axios'`
+`import axios from 'axios'``
 
 `const client = axios.create({`
  
