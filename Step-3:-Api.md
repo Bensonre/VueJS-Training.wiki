@@ -6,9 +6,9 @@ First things first we need something to send our Http requests to our our the Ap
 
 Now create a new APi.js file in the src folder and paste the following
 
-``import Vue from 'vue'`
+`import Vue from 'vue'`
 
-`import axios from 'axios'``
+`import axios from 'axios'`
 
 `const client = axios.create({`
  
@@ -106,11 +106,100 @@ then in the methods add
         `let i=0`
         
         `for (i=0; i<this.Food.length; i++){`
-        
-              `const FoodID= this.Food[i].ID;`
            
               `this.Food[i].reviews= reviews.filter( review => review.foodId == this.Food[i].ID); `
          
          `};`
        
  `}`
+
+now that that is done  edit your delete function and Update Review functions to look like this
+
+updateReview: async function (productReview) {
+             
+             this.Food[this.selectedFood].reviews.push(productReview)
+
+             let ID= parseInt(this.currFood.ID.toString() + this.currFood.reviews.length.toString())
+
+             await api.create(this.currFood.ID, ID, productReview)
+       },
+
+      async deleteThis(index){
+
+            let ID= parseInt(this.currFood.ID.toString() + (index+1).toString())
+
+            this.currFood.reviews.splice(index,1);
+
+            await api.delete(ID);
+
+       },
+
+that should do it for our client side Api now we need to make the server side. 
+
+for this go to your dotnet folder and open up visual studio
+
+create a new project, select ASP.Net Core Web Application and then select Api.
+
+Change your start up file to look like this
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
+using WebApplication3.Data;
+using Microsoft.Extensions.Configuration;
+
+namespace WebApplication3
+{
+    public class Startup
+    {
+        public IConfiguration Configuration { get; }
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+        // This method gets called by the runtime. Use this method to add services to the container.
+        // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
+        public void ConfigureServices(IServiceCollection services)
+        {
+
+            services.AddDbContext<ReviewsContext>(options => options.UseInMemoryDatabase("MyDatabase"));
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy("VueCorsPolicy", builder =>
+                {
+                    builder
+                      .AllowAnyHeader()
+                      .AllowAnyMethod()
+                      .AllowCredentials()
+                      .AllowAnyOrigin();
+                });
+            });
+
+            services.AddMvc();
+        }
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            app.UseCors("VueCorsPolicy");
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+
+            app.UseMvc();
+            app.Run(async (context) =>
+            {
+                await context.Response.WriteAsync("NO MVC");
+            });
+        }
+    }
+}
+
