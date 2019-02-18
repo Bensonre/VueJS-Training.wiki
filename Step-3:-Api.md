@@ -1,4 +1,4 @@
-Now that you have a weird but decent application. We will add the Api to connect this to Dotnet Core. If you are already familiar with using Dotnet core as a web api. Just use it to create an Api and data base that that can delete reviews, create reviews and your training will be done. Otherwise follow the directions below.
+Now that you have a weird but decent application. We will add the Api to connect this to Dotnet Core. If you are already familiar with using Dotnet core as a web api. Just use it to create an Api and data base that that can delete reviews, create reviews and your training will be done. Otherwise follow the directions below, there will be less explanation instruction here as This is primarily a Vue tutorial.
 
 First things first we need something to send our Http requests to our our the Api we are going to create. For this we will use axios.
 
@@ -203,3 +203,70 @@ namespace WebApplication3
     }
 }
 
+
+Create a data folder and inside it in the data folder create a class review.cs that looks like this.
+
+we need to access which food its for and what its review is that is why we have ID and Food ID.
+
+
+`using System;`
+`using System.Collections.Generic;`
+`using System.Linq;`
+`using System.Threading.Tasks;`
+
+`namespace WebApplication3.Data`
+`{`
+    `public class Reviews`
+    `{`
+        `public int Id { get; set; }`
+
+        `public int FoodId { get; set; }`
+
+        `public string Name { get; set; }`
+
+        `public string Text { get; set; }`
+
+        `public int Rating { get; set; }`
+    `}`
+`}`
+
+Create another class for the context of the class called ReviewsContext.
+
+it should look like this 
+
+
+
+`using System;`
+`using System.Collections.Generic;`
+`using System.Linq;`
+`using System.Threading.Tasks;`
+`using Microsoft.EntityFrameworkCore;`
+
+`namespace WebApplication3.Data`
+`{`
+    `public class ReviewsContext : DbContext`
+    `{`
+        `public ReviewsContext(DbContextOptions<ReviewsContext> options) : base(options)`
+        `{`
+
+        `}`
+
+        `public DbSet<Reviews> Reviews {get; set;}`
+    `}`
+`}`
+
+
+Now go right click onto the controls folder and go to add then click on controller
+
+Select API controller with actions, using Entity Framework and click add then for model class select reviews and it should auto-name itself to ReviewsController. 
+
+
+Ensure that in the namespace above the class you include these to items
+
+[Route("api/[controller]")]
+    
+[EnableCors("VueCorsPolicy")]
+
+other than that the default api should work well enough.
+
+Save your files and check your work by running both your api with visual studio and you client app using the command npm run build form the form within your vue folder and it should work. 
