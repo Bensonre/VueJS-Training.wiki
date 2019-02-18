@@ -233,6 +233,7 @@ computed: {
         return this.Food[this.selectedFood]
       }
  }
+
 This is a computed value computed values are useful to use, to connect or combine multiple pieces of data into a single property to use in our template. 
 
 Save this and view your page again. Now we should see all the data displayed underneath the food nav-bar for what ever food we hover over.
