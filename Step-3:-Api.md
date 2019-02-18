@@ -6,7 +6,7 @@ First things first we need something to send our Http requests to our our the Ap
 
 Now create a new APi.js file in the src folder and paste the following
 
-`{`import Vue from 'vue'`
+`import Vue from 'vue'`
 
 `import axios from 'axios'`
 
@@ -165,52 +165,88 @@ using WebApplication3.Data;
 using Microsoft.Extensions.Configuration;
 
 namespace WebApplication3
+
 {
+
     public class Startup
+
     {
+
         public IConfiguration Configuration { get; }
+
         public Startup(IConfiguration configuration)
+
         {
+
             Configuration = configuration;
+
         }
+
         // This method gets called by the runtime. Use this method to add services to the container.
+
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
+
         public void ConfigureServices(IServiceCollection services)
+
         {
 
             services.AddDbContext<ReviewsContext>(options => options.UseInMemoryDatabase("MyDatabase"));
 
             services.AddCors(options =>
+
             {
                 options.AddPolicy("VueCorsPolicy", builder =>
+
                 {
+
                     builder
+
                       .AllowAnyHeader()
+
                       .AllowAnyMethod()
+
                       .AllowCredentials()
+
                       .AllowAnyOrigin();
+
                 });
+
             });
 
+
             services.AddMvc();
+
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+
         {
             app.UseCors("VueCorsPolicy");
+
             if (env.IsDevelopment())
+
             {
+
                 app.UseDeveloperExceptionPage();
+
             }
 
+
             app.UseMvc();
+
             app.Run(async (context) =>
+
             {
+
                 await context.Response.WriteAsync("NO MVC");
+
             });
+
         }
+
     }
+
 }
 
 
