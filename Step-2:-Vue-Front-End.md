@@ -52,26 +52,26 @@ Change the path for hello back to '/'
 ## Start Editing Files
 Change the template of your App.vue to look like the following
 
-`<template>`
+```<template>
 
-  `<div id="app">`
+  <div id="app">
 
-    `<header>`
+    <header>
 
-      `<span>Check the how tasty it is!</span>`
+      <span>Check the how tasty it is!</span>
 
-    `</header>`
+    </header>
 
-    `<main>`
+    <main>
 
-      `<router-view></router-view>`
+      <router-view></router-view>
 
-    `</main>`
+    </main>
 
-  `</div>`
+  </div>
 
-`</template>`
-
+</template>
+```
 And Add `background-image: linear-gradient(right,#C4FEF1, #4595DB);` to the header style. 
 
 
