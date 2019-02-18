@@ -90,9 +90,9 @@ Now create a new APi.js file in the src folder and paste the following
 
 `}`
 
-Now We need to add the logic for calling these functions in our compontents
+Now We need to add the logic for calling these functions in our compontents.
 
-go back to hello.vue
+go back to hello.vue.
 
 After Data add an async created function
 
@@ -101,7 +101,8 @@ After Data add an async created function
 then in the methods add
 
  `getAll: async function (){`
-         `const reviews = await api.getAll();`
+         
+        `const reviews = await api.getAll();`
          
         `let i=0`
         
@@ -143,15 +144,25 @@ create a new project, select ASP.Net Core Web Application and then select Api.
 Change your start up file to look like this
 
 using System;
+
 using System.Collections.Generic;
+
 using System.Linq;
+
 using System.Threading.Tasks;
+
 using Microsoft.AspNetCore.Builder;
+
 using Microsoft.AspNetCore.Hosting;
+
 using Microsoft.AspNetCore.Http;
+
 using Microsoft.Extensions.DependencyInjection;
+
 using Microsoft.EntityFrameworkCore;
+
 using WebApplication3.Data;
+
 using Microsoft.Extensions.Configuration;
 
 namespace WebApplication3
@@ -210,11 +221,15 @@ we need to access which food its for and what its review is that is why we have 
 
 
 `using System;`
+
 `using System.Collections.Generic;`
+
 `using System.Linq;`
+
 `using System.Threading.Tasks;`
 
 `namespace WebApplication3.Data`
+
 `{`
     `public class Reviews`
     `{`
@@ -237,22 +252,37 @@ it should look like this
 
 
 `using System;`
+
 `using System.Collections.Generic;`
+
 `using System.Linq;`
+
 `using System.Threading.Tasks;`
+
 `using Microsoft.EntityFrameworkCore;`
 
 `namespace WebApplication3.Data`
+
 `{`
+
     `public class ReviewsContext : DbContext`
+
     `{`
+
         `public ReviewsContext(DbContextOptions<ReviewsContext> options) : base(options)`
+
         `{`
+
+
 
         `}`
 
+
+
         `public DbSet<Reviews> Reviews {get; set;}`
+
     `}`
+
 `}`
 
 
