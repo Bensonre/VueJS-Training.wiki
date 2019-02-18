@@ -11,7 +11,7 @@ This file is essentially like a HTMl file, all of the traditional HTML Elements 
 * Notice also how the ID of the primary div is app. This is important, as it is how our vue application will know to use this as our root component, navigate to the main.js file.
 * You will see this found there.
 
-{
+{{
    new Vue({
 
      el: '#app',
@@ -22,7 +22,7 @@ This file is essentially like a HTMl file, all of the traditional HTML Elements 
 
    })
 
-}
+}}
 
 notice how the el contains the Id app. This gives vue control of everything happening within the element app.
 
