@@ -239,7 +239,7 @@ Save this and view your page again. Now we should see all the data displayed und
 
 This gives a simple silly application. However, now we want to ad some more interaction. Lets say for Example one off your foods doesn't have a Calcount listed. Then we will ask the user what the amount of Calories in the food is.  
 
-TO do this we want to add some sort of conditional. So we know that if a food has a listed amount of calories to just display the calories and if not to display a form instead. Vue has an awesome built in directive for this call V-if:, V-else-if: and v-else:   
+To do this we want to add some sort of conditional. So we know that if a food has a listed amount of calories to just display the calories and if not to display a form instead. Vue has an awesome built in directive for this call V-if:, V-else-if: and v-else:   
 <span v-if="calories"><em>calories:</em>{{calories}}</span>
 <form v-else>
             <p>
