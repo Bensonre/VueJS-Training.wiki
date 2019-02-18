@@ -93,12 +93,13 @@ Inside that H1 Tag add {{Food}} like this `<h1>{{Food}}</h1>`
 
 Scroll down to your data function and add Food as a return 
 like this 
-data(){
+
+```data(){
  name: 'hello',
  return{
     Food: `A Food you like`
  }
-}
+}```
 
 Save your file and check it out in the Browser. Notice how the the H1 contains the food you specified. 
 
