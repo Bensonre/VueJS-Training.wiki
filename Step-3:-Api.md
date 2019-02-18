@@ -1,4 +1,4 @@
-Now that you have a weird but decent application. We will add the Api to connect this to Dotnet Core. If you are already familiar with using Dotnet core as a web api. Just use it to create an Api and data base that that can delete reviews, create reviews and your training will be done. Otherwise follow the directions below, there will be less explanation instruction here as This is primarily a Vue tutorial.
+Now that you have a decent application. We will add the Api to connect this to Dotnet Core. If you are already familiar with using Dotnet core as a web api. Just use it to create an Api and data base that that can delete reviews, create reviews and your training will be done. Otherwise follow the directions below, there will be less explanation instruction here as This is primarily a Vue tutorial.
 
 First things first we need something to send our Http requests to our our the Api we are going to create. For this we will use axios.
 
