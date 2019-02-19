@@ -25,15 +25,17 @@ You can now proceed with the instructions you get from the CLI:
 cd food-tracker
 npm install
 npm run dev
+
 Your default browser should now open up at http://localhost:8080/#/ and display the homepage of starter Vue.js PWA template.
 
-navigate back to your root folder then to your dotnet folder
-run the command:
+Navigate back to your root folder then to your dotnet folder
+Run the command:
+
 dotnet new webapi
 
-add your database Conection with
-dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 2.1.1
+or 
 
+in Visual Studio create a new project, select ASP.Net Core Web Application and then select Api.
 
 Move on to part two.
 
