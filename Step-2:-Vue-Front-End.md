@@ -24,14 +24,14 @@ This file is essentially like a HTMl file, all of the traditional HTML Elements 
 
 ```
 
-notice how the el contains the Id app. This gives vue control of everything happening within the element app.
+Notice how the el contains the Id app. This gives vue control of everything happening within the element app.
 
 ## Routes
 Navigate to the Vue/src/Routes folder and observe it contents. 
 It should contain the file index.js.
 The vue router found in this file controls which components to 'route' to the route-view element in App.vue.
 
-there is a specified path '/' that routes the hello component to App.vue. 
+There is a specified path '/' that routes the hello component to App.vue. 
 
 Navigate to the hello component found in the components folder. 
 Look at what it contains.
@@ -39,7 +39,9 @@ Look at what it contains.
 Navigate back to index.js and change hello's path to '/hello'
 
 and run your application from the command line with 
-npm run dev
+
+```npm run dev```
+
 open a browser and go to the local host specified by the the prompt. (most likely 8080)
 notice how now the component doesn't show up and only the html found in the App.vue file shows up. 
 navigate to http://localhost:8080/#/hello 
@@ -110,10 +112,11 @@ This is great, but not quite what we need, we want to display multiple foods and
 Scroll back down to the Data () function 
 in its return we want to have a selected food value and an array of foods. 
 
-set selected food to default to 0 like this 
+Set selected food to default to 0 like this 
+
 ```selectedFood:0```
 
-then replace the food variable with an array of foods like this
+Then replace the food variable with an array of foods like this
 ```
 Food:[
 
@@ -139,9 +142,9 @@ taste: ...
 
 ]
 ```
-with a few different entries. Ensure there is a comma between selected Food and Food.
+With a few different entries. Ensure there is a comma between selectedFood and Food.
 
-back up at the h1 element add 
+Back up at the h1 element add 
 ```
 <h1 v-for="(food) in Food"
          :key="food.Id">
@@ -153,7 +156,7 @@ The key value is binded using v-bind:key or shorthanded :key to the Id attribute
 
 Save your file and navigate back to the local host. Now you should a list of h1's with each food type you added to the array. 
 
-go ahead and add this style to clean it up 
+Go ahead and add this style if you want: 
 ```
 .food-nav {
 
@@ -188,7 +191,7 @@ Now we want to be able to select a food. We can do this using the V-on: or its s
 
 </h1>
 ```
-Now scroll down to your data function and add the following code to the End
+Add the following code after the data function and 
 ```
 methods: {
         updateProduct: function (index) {
@@ -197,7 +200,7 @@ methods: {
       }
 }
 ```
-Save this file and go back to your browser. You should now see that the selected food is printed in the console and changes whenever.
+Save this file and go back to your browser. The selected food is printed in the console and changes whenever you hover a different food.
 
 We are getting to an interesting application but selecting the food doesn't due anything for us at the moment So we need to add some details under the header. 
 ```
@@ -230,7 +233,7 @@ We are getting to an interesting application but selecting the food doesn't due 
 </div>
 
 ```
-now we want to compute what the current food (currFood) is. Scroll down to the methods area. under it add the following:
+Now we want to compute what the current food (currFood) is. Scroll down to the methods area. under it add the following:
 ```
 computed: {
      
@@ -239,11 +242,11 @@ computed: {
       }
  }
 ```
-This is a computed value computed values are useful to use, to connect or combine multiple pieces of data into a single property to use in our template. 
+This is a computed value computed values are useful to connect or combine multiple pieces of data into a single property to use in our template. 
 
 Save this and view your page again. Now we should see all the data displayed underneath the food nav-bar for what ever food we hover over.
 
-This gives a simple silly application. However, now we want to ad some more interaction. Lets say for Example one off your foods doesn't have a Calcount listed. Then we will ask the user what the amount of Calories in the food is.  
+This gives a simple silly application. However, now we want to ad some more interaction. Lets say, for Example, one of your foods doesn't have a Calcount listed. Then we will ask the user what the amount of Calories in the food is.  
 
 To do this we want to add some sort of conditional. So we know that if a food has a listed amount of calories to just display the calories and if not to display a form instead. Vue has an awesome built in directive for this call V-if:, V-else-if: and v-else:  
 ``` 
@@ -258,8 +261,7 @@ To do this we want to add some sort of conditional. So we know that if a food ha
           </form>
 ```
 V-model allows for two way data binding so we can actually update the Calories count. 
-The issue with this two way binding the way we are using it, is it will auto update after we type in our first number. so we can only have calories from 0-9. So we want to remove V-model and write a submit function to handle this ourselves. 
-change up the code to look like this:
+The issue with this two way binding the way we are using it, is it will auto update after we type in our first number. so we can only have calories from 0-9. We need to add the lazy directive.
 ```
 <span v-if="calories"><em>calories:</em>{{calories}}</span>
 
@@ -281,7 +283,7 @@ The .lazy forces the Model to wait until a submission event occurs.
 
 ### Adding another Component
 
-This is looking good. Now we want to add reviews for each food. However, our hello component is getting a little long. 
+This is looking good. Now we want to add reviews for each food. However, our hello component is getting a little long and we would rather not bloat it. 
 
 To do this create a new .Vue file in the components Folder called Reviews.vue
 
@@ -342,7 +344,7 @@ make it look like the following.
   
  </script>
 ```
-now lets go back to the hello component
+Now lets go back to the hello component
 
 We want to put this review component on our page
 
@@ -356,20 +358,20 @@ components: {
       "review-form":Reviews
 }
 ```
-under our methods
+Under our methods
 
-now if we go back up to our template add the review forms component
+Now if we go back up to our template add the review forms component
 
 `<review-form></review-form>`
 
-before the closing Div
+Before the closing Div
 
 Now check out your page, you should have a new review form at the bottom of the page but all we are doing currently with the review when it is submitted is resetting it back to Null. We want to display this review on the page. 
 
 So lets add another component to display The reviews called ReviewsList
 
 
- Simply create an Unordered list with a V-for: Loop. If you want you can adds a v-if and v-esle for weather or not to display the reviews based of if there are any yet. And in that list Access the name, review and rating. It should look something like this
+Simply create an Unordered list with a V-for: Loop. If you want you can add a v-if and v-esle for weather or not to display the reviews based of if there are any yet. And in that list Access the name, review and rating. It should look something like this
  ```
 <template>
 <div>
@@ -402,7 +404,7 @@ We can also if we desire add other tags other than Array to specify more things 
 
 No we are expecting to receive a prop from the parent but we haven't set up this child to receive anything from the parent yet. 
 
-Go back hello.vue and add the new component as we did before with the review-form. except this time include
+Go back hello.vue and add the new component as we did before with the review-form. Except this time include
 :FoodReview in the tag like so:
 ```
 <review-list :FoodReviews="currFood.reviews"></review-list>
@@ -429,7 +431,7 @@ Food: [
 ```
 Now each food will have a review section that can be passed as a prop.
 
-Now we need to ensure that the Hello component receives the reviews when submitted. Go back the Reviews.vue file. We need the information to move back up to its parent. We can do this with the $emit directive this will "Emit" or send the information back up to the parent of the component calling it. 
+We need to ensure that the Hello component receives the reviews when submitted. Go back the Reviews.vue file. We need the information to move back up to its parent. We can do this with the $emit directive this will "Emit" the information back up to the parent of the component calling it. 
 ```
 onSubmit(){
 
@@ -463,7 +465,7 @@ On the review-form add @ or v-on: review-submitted="updateReview" to the Tag lik
 ```
 <review-form @review-submitted="updateReview"></review-form>
 ```
-this will call the function updateReview when we submit the review from the review-form component. Now lets create the updateReview function in methods.
+This will call the function updateReview when we submit the review from the review-form component. Now lets create the updateReview function in methods.
 ```
  updateReview: function (productReview) {
 
