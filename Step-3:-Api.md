@@ -1,5 +1,7 @@
-Now that you have a decent application. We will add the Api to connect this to Dotnet Core. If you are already familiar with using Dotnet core as a web api. Just use it to create an Api and data base that that can delete reviews, create reviews and your training will be done. Otherwise follow the directions below, there will be less explanation instruction here as This is primarily a Vue tutorial.
+# Intro
+Now that you have a decent application. We will add the Api to connect this to Dotnet Core. If you are already familiar with using Dotnet core as a web api. Just use it to create an Api and data base that that can delete reviews, create reviews and your training will be done. Otherwise follow the directions below, there will be less explanation instruction here as This is primarily a Vue tutorial. *** Warning, The delete function you wrote before will not be exactly like the one in this tutorial so you will most likely have to adapt the delete areas.
 
+# Client Side
 First things first we need something to send our Http requests to our our the Api we are going to create. For this we will use axios.
 
  npm install axios --save
@@ -90,13 +92,13 @@ export default {
 
 Now We need to add the logic for calling these functions in our components.
 
-go back to hello.vue.
+Go back to hello.vue.
 
 After Data add an async created function
 
 `data: {...}, async created() { this.getAll() },`
  
-then in the methods add
+Then in the methods add
 ```
  getAll: async function (){
          
@@ -112,7 +114,7 @@ then in the methods add
        
  }
 ```
-now that that is done  edit your delete function and Update Review functions to look like this
+Now that that is done  edit your delete function and Update Review functions to look like this
 ```
 updateReview: async function (productReview) {
              
@@ -133,11 +135,12 @@ updateReview: async function (productReview) {
 
        },
 ```
-that should do it for our client side Api now we need to make the server side. 
+That should do it for our client side Api now we need to make the server side. 
 
-for this go to your dotnet folder and open up visual studio
+# Server Side
+Go to your dotnet folder and open up visual studio
 
-create a new project, select ASP.Net Core Web Application and then select Api.
+IF you haven't already Create a new project, select ASP.Net Core Web Application and then select Api.
 
 Change your start up file to look like this
 ```
@@ -251,7 +254,7 @@ namespace WebApplication3
 
 Create a data folder and inside it in the data folder create a class review.cs that looks like this.
 
-we need to access which food its for and what its review is that is why we have ID and Food ID.
+We need to access which food its for and what its review is that is why we have ID and Food ID.
 
 ```
 using System;
@@ -319,7 +322,7 @@ namespace WebApplication3.Data
 }
 ``
 
-Now go right click onto the controls folder and go to add then click on controller
+Right click onto the controls folder and go to add then click on controller
 
 Select API controller with actions, using Entity Framework and click add then for model class select reviews and it should auto-name itself to ReviewsController. 
 
@@ -330,6 +333,8 @@ Ensure that in the namespace above the class you include these to items
     
 [EnableCors("VueCorsPolicy")]
 
-other than that the default api should work well enough.
+Other than that the default api should work well enough.
 
-Save your files and check your work by running both your api with visual studio and you client app using the command npm run build form the form within your Vue folder and it should work. For more detail on why this works all this works feel free to check out the youtube video microsoft put out on Web Apis in dot net https://youtu.be/aIkpVzqLuhA
+Save your files and check your work by running both your api with visual studio and you client app using the command npm run build form the form within your Vue folder and it should work. For more detail on why this works all this works feel free to check out the youtube video microsoft put out on Web Apis in dot net https://youtube/aIkpVzqLuhA
+
+Now as a final challenge add the ability to update a review both in the client and in the server with everything you have learned.
