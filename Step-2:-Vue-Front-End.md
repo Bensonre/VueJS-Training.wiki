@@ -11,7 +11,7 @@ This file is essentially like a HTMl file, all of the traditional HTML Elements 
 * Notice also how the ID of the primary div is app. This is important, as it is how our vue application will know to use this as our root component, navigate to the main.js file.
 * You will see this found there.
 
-```
+```javascript
    new Vue({
 
      el: '#app',
@@ -40,7 +40,9 @@ Navigate back to index.js and change hello's path to '/hello'
 
 and run your application from the command line with 
 
-```npm run dev```
+```shell
+npm run dev
+```
 
 open a browser and go to the local host specified by the the prompt. (most likely 8080)
 notice how now the component doesn't show up and only the html found in the App.vue file shows up. 
@@ -54,7 +56,8 @@ Change the path for hello back to '/'
 ## Start Editing Files
 Change the template of your App.vue to look like the following
 
-```<template>
+```html
+<template>
 
   <div id="app">
 
@@ -96,7 +99,7 @@ Inside that H1 Tag add {{Food}} like this ```<h1>{{Food}}</h1>```
 Scroll down to your data function and add Food as a return 
 like this 
 
-```
+```javascript
 data(){
  name: 'hello',
  return{
@@ -145,7 +148,7 @@ taste: ...
 With a few different entries. Ensure there is a comma between selectedFood and Food.
 
 Back up at the h1 element add 
-```
+```html
 <h1 v-for="(food) in Food"
          :key="food.Id">
          {{food.type}}
@@ -157,7 +160,7 @@ The key value is binded using v-bind:key or shorthanded :key to the Id attribute
 Save your file and navigate back to the local host. Now you should a list of h1's with each food type you added to the array. 
 
 Go ahead and add this style if you want: 
-```
+```css
 .food-nav {
 
     display: flex;
@@ -178,7 +181,7 @@ to the style element at the bottom.
 
 
 Now we want to be able to select a food. We can do this using the V-on: or its shorthand the @ directive. This will allows to handle onClick or on mouse over events.
-```
+```html
 <h1 v-for="(food, index) in Food"
       
          :key="food.Id"
@@ -192,7 +195,7 @@ Now we want to be able to select a food. We can do this using the V-on: or its s
 </h1>
 ```
 Add the following code after the data function and 
-```
+```javascript
 methods: {
         updateProduct: function (index) {
         this.selectedFood = index
@@ -203,7 +206,7 @@ methods: {
 Save this file and go back to your browser. The selected food is printed in the console and changes whenever you hover a different food.
 
 We are getting to an interesting application but selecting the food doesn't due anything for us at the moment So we need to add some details under the header. 
-```
+```html
 <div>
         
    <h2>Food: {{currFood.type}}</h2>
@@ -234,7 +237,7 @@ We are getting to an interesting application but selecting the food doesn't due 
 
 ```
 Now we want to compute what the current food (currFood) is. Scroll down to the methods area. under it add the following:
-```
+```javascript
 computed: {
      
       currFood() {
@@ -249,7 +252,7 @@ Save this and view your page again. Now we should see all the data displayed und
 This gives a simple silly application. However, now we want to ad some more interaction. Lets say, for Example, one of your foods doesn't have a Calcount listed. Then we will ask the user what the amount of Calories in the food is.  
 
 To do this we want to add some sort of conditional. So we know that if a food has a listed amount of calories to just display the calories and if not to display a form instead. Vue has an awesome built in directive for this call V-if:, V-else-if: and v-else:  
-``` 
+``` html
 <span v-if="calories"><em>calories:</em>{{calories}}</span>
 <form v-else>
             <p>
@@ -262,7 +265,7 @@ To do this we want to add some sort of conditional. So we know that if a food ha
 ```
 V-model allows for two way data binding so we can actually update the Calories count. 
 The issue with this two way binding the way we are using it, is it will auto update after we type in our first number. so we can only have calories from 0-9. We need to add the lazy directive.
-```
+```html
 <span v-if="calories"><em>calories:</em>{{calories}}</span>
 
 <form v-else>
@@ -293,7 +296,7 @@ add a v-model to each of them.
 
 now add the script tag and  the export default function.
 make it look like the following.
-```
+```javascript
  <script>
 
    export default{
@@ -353,7 +356,7 @@ So in the script we want to import our new component
 ` import Reviews from './Reviews.vue'`
 
 and add 
-```
+```javascript
 components: {
       "review-form":Reviews
 }
@@ -372,7 +375,7 @@ So lets add another component to display The reviews called ReviewsList
 
 
 Simply create an Unordered list with a V-for: Loop. If you want you can add a v-if and v-esle for weather or not to display the reviews based of if there are any yet. And in that list Access the name, review and rating. It should look something like this
- ```
+ ```html
 <template>
 <div>
         <ul v-if="FoodReview.length">
@@ -388,7 +391,7 @@ Simply create an Unordered list with a V-for: Loop. If you want you can add a v-
 ```
 Now we have to get the reviews passed in as a prop from the parent prop. 
 in the script tag we need to add a props object. that contains all the props that will be passed in. With something like this. 
-```
+```javascript
 <script>
   export default{
     name: 'review-list',
@@ -406,7 +409,7 @@ No we are expecting to receive a prop from the parent but we haven't set up this
 
 Go back hello.vue and add the new component as we did before with the review-form. Except this time include
 :FoodReview in the tag like so:
-```
+```html
 <review-list :FoodReviews="currFood.reviews"></review-list>
 ```
 With this we are binding the prop FoodReviews to the reviews in the current food.
@@ -432,7 +435,7 @@ Food: [
 Now each food will have a review section that can be passed as a prop.
 
 We need to ensure that the Hello component receives the reviews when submitted. Go back the Reviews.vue file. We need the information to move back up to its parent. We can do this with the $emit directive this will "Emit" the information back up to the parent of the component calling it. 
-```
+```javascript
 onSubmit(){
 
             if (this.name && this.review && this.rating){
@@ -462,11 +465,11 @@ onSubmit(){
 Now that this will be emitting the product review we need to make sure it is received by its parent. 
 
 On the review-form add @ or v-on: review-submitted="updateReview" to the Tag like so 
-```
+```html
 <review-form @review-submitted="updateReview"></review-form>
 ```
 This will call the function updateReview when we submit the review from the review-form component. Now lets create the updateReview function in methods.
-```
+```javascript
  updateReview: function (productReview) {
 
              this.Food[this.selectedFood].reviews.push(productReview)
