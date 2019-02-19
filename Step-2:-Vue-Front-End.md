@@ -114,7 +114,7 @@ set selected food to default to 0 like this
 selectedFood:0
 
 then replace the food variable with an array of foods like this
-
+```
 Food:[
 
 {
@@ -138,15 +138,15 @@ taste: ...
 }
 
 ]
-
+```
 with a few different entries. Ensure there is a comma between selected Food and Food.
 
 back up at the h1 element add 
 
-`<h1 v-for="(food) in Food"`
-         `:key="food.Id">`
-         `{{food.type}}`
-`</h1>`
+<h1 v-for="(food) in Food"
+         :key="food.Id">
+         {{food.type}}
+</h1>
 
 The v-for creates a for loop that creates a h1 take for each of the the items in the Food array.
 The key value is binded using v-bind:key or shorthanded :key to the Id attribute of vue. This allows for dynamic updates of the key we will see more of this later. Following that we see what will actually be printed to page {{food.type}} contains the attribute type food.
@@ -155,96 +155,97 @@ Save your file and navigate back to the local host. Now you should a list of h1'
 
 go ahead and add this style to clean it up 
 
-`.food-nav {`
+.food-nav {
 
-    `display: flex;`
-    `align-items: center;`
-    `justify-content: center;`
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  `}`
+  }
 
-`h1 {`
+h1 {
 
-  `font-weight: normal;`
-  `margin: 10px;`
-  `text-decoration:underline;`
+  font-weight: normal;
+  margin: 10px;
+  text-decoration:underline;
 
-`}`
+}
 to the style element at the bottom.
 
 
 Now we want to be able to select a food. We can do this using the V-on: or its shorthand the @ directive. This will allows to handle onClick or on mouse over events.
-
-` <h1 v-for="(food, index) in Food"`
+```
+<h1 v-for="(food, index) in Food"
       
-         `:key="food.Id"`
+         :key="food.Id"
 
-         `class="foodtypes"`
+         class="foodtypes"
 
-         `@mouseover="updateFood(index)">`
+         @mouseover="updateFood(index)">
  
- `{{food.type}}`
+ {{food.type}}
 
-    `</h1>`
-
+</h1>
+```
 Now scroll down to your data function and add the following code to the End
-
+```
 methods: {
         updateProduct: function (index) {
         this.selectedFood = index
         console.log(this.Food[this.selectedFood].type)
       }
 }
-
+```
 Save this file and go back to your browser. You should now see that the selected food is printed in the console and changes whenever.
 
 We are getting to an interesting application but selecting the food doesn't due anything for us at the moment So we need to add some details under the header. 
 
-` <div>`
+<div>
         
-   `<h2>Food: {{currFood.type}}</h2>`
+   <h2>Food: {{currFood.type}}</h2>
         
-   `<div>`
+   <div>
         
-      `<div>`
+      <div>
         
-          `<span><em>Description:</em>{{currFood.des}}</span>`
+          <span><em>Description:</em>{{currFood.des}}</span>
         
-      `</div>`
+      </div>
         
-      `<div>`
+      <div>
         
-          `<span><em>calories:</em>{{currFood.CalCount}}</span>`
+          <span><em>calories:</em>{{currFood.CalCount}}</span>
         
-      `</div>`
+      </div>
 
-      `<div>`
+      <div>
         
-          `<span><em>Taste: </em>{{currFood.taste}}</span>`
+          <span><em>Taste: </em>{{currFood.taste}}</span>
         
-      `</div>`
+      </div>
         
-  `</div>`
+  </div>
 
-`</div>`
+</div>
 
 
 now we want to compute what the current food (currFood) is. Scroll down to the methods area. under it add the following:
-
+```
 computed: {
      
       currFood() {
         return this.Food[this.selectedFood]
       }
  }
-
+```
 This is a computed value computed values are useful to use, to connect or combine multiple pieces of data into a single property to use in our template. 
 
 Save this and view your page again. Now we should see all the data displayed underneath the food nav-bar for what ever food we hover over.
 
 This gives a simple silly application. However, now we want to ad some more interaction. Lets say for Example one off your foods doesn't have a Calcount listed. Then we will ask the user what the amount of Calories in the food is.  
 
-To do this we want to add some sort of conditional. So we know that if a food has a listed amount of calories to just display the calories and if not to display a form instead. Vue has an awesome built in directive for this call V-if:, V-else-if: and v-else:   
+To do this we want to add some sort of conditional. So we know that if a food has a listed amount of calories to just display the calories and if not to display a form instead. Vue has an awesome built in directive for this call V-if:, V-else-if: and v-else:  
+``` 
 <span v-if="calories"><em>calories:</em>{{calories}}</span>
 <form v-else>
             <p>
@@ -254,11 +255,11 @@ To do this we want to add some sort of conditional. So we know that if a food ha
               <input id="Calories" v-model.number="currFood.CalCount" placeholder="0">
             </p>
           </form>
-. 
+```
 V-model allows for two way data binding so we can actually update the Calories count. 
 The issue with this two way binding the way we are using it, is it will auto update after we type in our first number. so we can only have calories from 0-9. So we want to remove V-model and write a submit function to handle this ourselves. 
 change up the code to look like this:
-
+```
 <span v-if="calories"><em>calories:</em>{{calories}}</span>
 
 <form v-else>
@@ -274,7 +275,7 @@ change up the code to look like this:
             </p>
 
           </form>
-
+```
 The .lazy forces the Model to wait until a submission event occurs. 
 
 ### Adding another Component
@@ -289,57 +290,57 @@ add a v-model to each of them.
 
 now add the script tag and  the export default function.
 make it look like the following.
+```
+ <script>
 
- `<script>`
+   export default{
 
-   `export default{`
+     name: 'review-form',
 
-     `name: 'review-form',`
+     data(){
 
-     `data(){`
+       return{
 
-       `return{`
+         name: null,
 
-         `name: null,`
+         review:null,
 
-         `review:null,`
+         rating:null,
 
-         `rating:null,`
+         errors: []
 
-         `errors: []`
+       }
 
-       `}`
+     }
 
-     `}`
+   },
 
-   `},`
+ methods: {
 
- `methods: {`
+         onSubmit(){
 
-         `onSubmit(){`
+               let productReview = {
 
-               `let productReview = {`
+                 name: this.name,
 
-                 `name: this.name,`
+                 review: this.review,
 
-                 `review: this.review,`
+                 rating: this.rating
 
-                 `rating: this.rating`
+               }
 
-               `}`
+              this.name=null
 
-              `this.name=null`
+              this.review= null
 
-              `this.review= null`
+              this.rating= null
 
-              `this.rating= null`
+         }
 
-         `}`
-
-     `}`
+     }
   
- `</script>`
-
+ </script>
+```
 now lets go back to the hello component
 
 We want to put this review component on our page
@@ -349,9 +350,11 @@ So in the script we want to import our new component
 ` import Reviews from './Reviews.vue'`
 
 and add 
+```
 components: {
       "review-form":Reviews
 }
+```
 under our methods
 
 now if we go back up to our template add the review forms component
@@ -366,7 +369,7 @@ So lets add another component to display The reviews called ReviewsList
 
 
  Simply create an Unordered list with a V-for: Loop. If you want you can adds a v-if and v-esle for weather or not to display the reviews based of if there are any yet. And in that list Access the name, review and rating. It should look something like this
- 
+ ```
 <template>
 <div>
         <ul v-if="FoodReview.length">
@@ -379,10 +382,10 @@ So lets add another component to display The reviews called ReviewsList
         <div v-else>No Reviews Yet!</div>
 </div>
 </template>
-
+```
 Now we have to get the reviews passed in as a prop from the parent prop. 
-in the script tag we need to add a props object. that contains all the props that will be passed in. with something like this. 
-
+in the script tag we need to add a props object. that contains all the props that will be passed in. With something like this. 
+```
 <script>
   export default{
     name: 'review-list',
@@ -393,20 +396,20 @@ in the script tag we need to add a props object. that contains all the props tha
     }
   }
 </script>
-
+```
 We can also if we desire add other tags other than Array to specify more things about FoodReview like making it required with required: true or many other options. 
 
 No we are expecting to receive a prop from the parent but we haven't set up this child to receive anything from the parent yet. 
 
 Go back hello.vue and add the new component as we did before with the review-form. except this time include
 :FoodReview in the tag like so:
-
+```
 <review-list :FoodReviews="currFood.reviews"></review-list>
-
-with this we are binding the prop FoodReviews to the reviews in the current food.
+```
+With this we are binding the prop FoodReviews to the reviews in the current food.
 
 Now on each of the Foods in the return section add reviews: [] like so 
-
+```
 Food: [
 
         {
@@ -422,11 +425,11 @@ Food: [
         .
 
      ]
-
+```
 Now each food will have a review section that can be passed as a prop.
 
 Now we need to ensure that the Hello component receives the reviews when submitted. Go back the Reviews.vue file. We need the information to move back up to its parent. We can do this with the $emit directive this will "Emit" or send the information back up to the parent of the component calling it. 
-
+```
 onSubmit(){
 
             if (this.name && this.review && this.rating){
@@ -452,21 +455,21 @@ onSubmit(){
                 ...
 
 }
-
+```
 Now that this will be emitting the product review we need to make sure it is received by its parent. 
 
 On the review-form add @ or v-on: review-submitted="updateReview" to the Tag like so 
-
+```
 <review-form @review-submitted="updateReview"></review-form>
-
+```
 this will call the function updateReview when we submit the review from the review-form component. Now lets create the updateReview function in methods.
-
+```
  updateReview: function (productReview) {
 
              this.Food[this.selectedFood].reviews.push(productReview)
 
        }
-
+```
 Now the page should be able to update with each new review. Go ahead and run the application an check to see that this is true.
 
 Now as a challenge make it so the User can delete a review. Refactor where you deem necessary. Also Add something to prevent bad submissions from the Reviews forms. Once this is complete move on to step 3.   
