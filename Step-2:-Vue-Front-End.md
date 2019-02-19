@@ -89,7 +89,7 @@ Put in an image of a scrumptious food at top of the page. I recommend a gif of p
 
 Next create a div that will contain our food nav-bar. Inside that div create an h1 tag.
 
-Inside that H1 Tag add {{Food}} like this `<h1>{{Food}}</h1>` 
+Inside that H1 Tag add {{Food}} like this ```<h1>{{Food}}</h1>```
 
 Scroll down to your data function and add Food as a return 
 like this 
@@ -111,7 +111,7 @@ Scroll back down to the Data () function
 in its return we want to have a selected food value and an array of foods. 
 
 set selected food to default to 0 like this 
-selectedFood:0
+```selectedFood:0```
 
 then replace the food variable with an array of foods like this
 ```
@@ -142,19 +142,19 @@ taste: ...
 with a few different entries. Ensure there is a comma between selected Food and Food.
 
 back up at the h1 element add 
-
+```
 <h1 v-for="(food) in Food"
          :key="food.Id">
          {{food.type}}
 </h1>
-
+```
 The v-for creates a for loop that creates a h1 take for each of the the items in the Food array.
 The key value is binded using v-bind:key or shorthanded :key to the Id attribute of vue. This allows for dynamic updates of the key we will see more of this later. Following that we see what will actually be printed to page {{food.type}} contains the attribute type food.
 
 Save your file and navigate back to the local host. Now you should a list of h1's with each food type you added to the array. 
 
 go ahead and add this style to clean it up 
-
+```
 .food-nav {
 
     display: flex;
@@ -170,6 +170,7 @@ h1 {
   text-decoration:underline;
 
 }
+```
 to the style element at the bottom.
 
 
@@ -199,7 +200,7 @@ methods: {
 Save this file and go back to your browser. You should now see that the selected food is printed in the console and changes whenever.
 
 We are getting to an interesting application but selecting the food doesn't due anything for us at the moment So we need to add some details under the header. 
-
+```
 <div>
         
    <h2>Food: {{currFood.type}}</h2>
@@ -228,7 +229,7 @@ We are getting to an interesting application but selecting the food doesn't due 
 
 </div>
 
-
+```
 now we want to compute what the current food (currFood) is. Scroll down to the methods area. under it add the following:
 ```
 computed: {
