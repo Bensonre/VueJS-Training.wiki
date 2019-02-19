@@ -7,7 +7,7 @@ First things first we need something to send our Http requests to our our the Ap
  npm install axios --save
 
 Now create a new APi.js file in the src folder and paste the following
-```
+```javascript
 import Vue from 'vue'
 
 import axios from 'axios'
@@ -99,7 +99,7 @@ After Data add an async created function
 `data: {...}, async created() { this.getAll() },`
  
 Then in the methods add
-```
+```javascript
  getAll: async function (){
          
         const reviews = await api.getAll();
@@ -115,7 +115,7 @@ Then in the methods add
  }
 ```
 Now that that is done  edit your delete function and Update Review functions to look like this
-```
+```javascript
 updateReview: async function (productReview) {
              
              this.Food[this.selectedFood].reviews.push(productReview)
@@ -143,7 +143,7 @@ Go to your dotnet folder and open up visual studio
 IF you haven't already Create a new project, select ASP.Net Core Web Application and then select Api.
 
 Change your start up file to look like this
-```
+```csharp
 using System;
 
 using System.Collections.Generic;
@@ -256,7 +256,7 @@ Create a data folder and inside it in the data folder create a class review.cs t
 
 We need to access which food its for and what its review is that is why we have ID and Food ID.
 
-```
+```csharp
 using System;
 
 using System.Collections.Generic;
@@ -287,7 +287,7 @@ Create another class for the context of the class called ReviewsContext.
 it should look like this 
 
 
-```
+```csharp
 using System;
 
 using System.Collections.Generic;
@@ -328,11 +328,11 @@ Select API controller with actions, using Entity Framework and click add then fo
 
 
 Ensure that in the namespace above the class you include these to items
-
+```csharp
 [Route("api/[controller]")]
     
 [EnableCors("VueCorsPolicy")]
-
+```
 Other than that the default api should work well enough.
 
 Save your files and check your work by running both your api with visual studio and you client app using the command npm run build form the form within your Vue folder and it should work. For more detail on why this works all this works feel free to check out the youtube video microsoft put out on Web Apis in dot net https://youtube/aIkpVzqLuhA
