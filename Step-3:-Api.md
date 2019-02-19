@@ -5,91 +5,88 @@ First things first we need something to send our Http requests to our our the Ap
  npm install axios --save
 
 Now create a new APi.js file in the src folder and paste the following
+```
+import Vue from 'vue'
 
-`import Vue from 'vue'`
+import axios from 'axios'
 
-`import axios from 'axios'`
-
-`const client = axios.create({`
+const client = axios.create({
  
- `baseURL: 'example url', //This `
+ baseURL: 'example url', //change this 
 
-  `json: true`
+  json: true
 
-`})`
+})
 
-`export default {`
+export default {
 
-  `async execute(method, resource, data) {`
+  async execute(method, resource, data) {
 
-    `return client({`
+    return client({
 
-      `method,`
+      method,
 
-      `url: resource,`
+      url: resource,
 
-      `data,`
+      data,
 
-      `headers:{`
+      headers:{
 
-        `"Access-Control-Allow-Origin": "*" // so cors doesnt get made at us`
+        "Access-Control-Allow-Origin": "*" // so cors doesnt get made at us
 
-      `}`
+      }
 
-    `}).then(req => {`
+    }).then(req => {
 
-      `return req.data`
+      return req.data
 
-    `})`
+    })
 
-  `},`
+  },
 
-  `getAll(min, max) {`
+  getAll(min, max) {
 
-    `const review=this.execute('get', '/');`
+    const review=this.execute('get', '/');
 
-    `console.log(review)`
+    console.log(review)
 
-    `return review;`
+    return review;
 
-  `},`
+  },
 
-  `create(FoodId, id, review) {`
+  create(FoodId, id, review) {
 
-    `const data=({`
+    const data=({
 
-        `ID: id,`
+        ID: id,
 
-        `foodId: FoodId,`
+        foodId: FoodId,
 
-        `Text: review.text,`
+        Text: review.text,
 
-        `Rating: review.rating,`
+        Rating: review.rating,
 
-        `Name: review.name`
+        Name: review.name
 
-    `});`
+    });
+    return this.execute('post', '/', data);
 
-    `console.log(data)`
+  },
 
-    `return this.execute('post', '/', data);`
+  update(id, data) {
 
-  `},`
+    return this.execute('put', `/${id}`, data)
 
-  `update(id, data) {`
+  },
 
-    `return this.execute('put', `/${id}`, data)`
+  delete(id) {
 
-  `},`
+    return this.execute('delete', `/${id}`)
 
-  `delete(id) {`
+  }
 
-    `return this.execute('delete', `/${id}`)`
-
-  `}`
-
-`}`}`
-
+}
+```
 
 Now We need to add the logic for calling these functions in our components.
 
@@ -100,23 +97,23 @@ After Data add an async created function
 `data: {...}, async created() { this.getAll() },`
  
 then in the methods add
-
- `getAll: async function (){`
+```
+ getAll: async function (){
          
-        `const reviews = await api.getAll();`
+        const reviews = await api.getAll();
          
-        `let i=0`
+        let i=0
         
-        `for (i=0; i<this.Food.length; i++){`
+        for (i=0; i<this.Food.length; i++){
            
-              `this.Food[i].reviews= reviews.filter( review => review.foodId == this.Food[i].ID); `
+              this.Food[i].reviews= reviews.filter( review => review.foodId == this.Food[i].ID); 
          
-         `};`
+         };
        
- `}`
-
+ }
+```
 now that that is done  edit your delete function and Update Review functions to look like this
-
+```
 updateReview: async function (productReview) {
              
              this.Food[this.selectedFood].reviews.push(productReview)
@@ -135,7 +132,7 @@ updateReview: async function (productReview) {
             await api.delete(ID);
 
        },
-
+```
 that should do it for our client side Api now we need to make the server side. 
 
 for this go to your dotnet folder and open up visual studio
@@ -143,7 +140,7 @@ for this go to your dotnet folder and open up visual studio
 create a new project, select ASP.Net Core Web Application and then select Api.
 
 Change your start up file to look like this
-
+```
 using System;
 
 using System.Collections.Generic;
@@ -250,78 +247,77 @@ namespace WebApplication3
     }
 
 }
-
+```
 
 Create a data folder and inside it in the data folder create a class review.cs that looks like this.
 
 we need to access which food its for and what its review is that is why we have ID and Food ID.
 
+```
+using System;
 
-`using System;`
+using System.Collections.Generic;
 
-`using System.Collections.Generic;`
+using System.Linq;
 
-`using System.Linq;`
+using System.Threading.Tasks;
 
-`using System.Threading.Tasks;`
+namespace WebApplication3.Data
 
-`namespace WebApplication3.Data`
+{
+    public class Reviews
+    {
+        public int Id { get; set; }
 
-`{`
-    `public class Reviews`
-    `{`
-        `public int Id { get; set; }`
+        public int FoodId { get; set; }
 
-        `public int FoodId { get; set; }`
+        public string Name { get; set; }
 
-        `public string Name { get; set; }`
+        public string Text { get; set; }
 
-        `public string Text { get; set; }`
-
-        `public int Rating { get; set; }`
-    `}`
-`}`
-
+        public int Rating { get; set; }
+    }
+}
+```
 Create another class for the context of the class called ReviewsContext.
 
 it should look like this 
 
 
+```
+using System;
 
-`using System;`
+using System.Collections.Generic;
 
-`using System.Collections.Generic;`
+using System.Linq;
 
-`using System.Linq;`
+using System.Threading.Tasks;
 
-`using System.Threading.Tasks;`
+using Microsoft.EntityFrameworkCore;
 
-`using Microsoft.EntityFrameworkCore;`
+namespace WebApplication3.Data
 
-`namespace WebApplication3.Data`
+{
 
-`{`
+    public class ReviewsContext : DbContext
 
-    `public class ReviewsContext : DbContext`
+    {
 
-    `{`
+        public ReviewsContext(DbContextOptions<ReviewsContext> options) : base(options)
 
-        `public ReviewsContext(DbContextOptions<ReviewsContext> options) : base(options)`
-
-        `{`
-
-
-
-        `}`
+        {
 
 
+        }
 
-        `public DbSet<Reviews> Reviews {get; set;}`
 
-    `}`
 
-`}`
+        public DbSet<Reviews> Reviews {get; set;}
 
+    }
+
+}
+``
 
 Now go right click onto the controls folder and go to add then click on controller
 
@@ -336,4 +332,4 @@ Ensure that in the namespace above the class you include these to items
 
 other than that the default api should work well enough.
 
-Save your files and check your work by running both your api with visual studio and you client app using the command npm run build form the form within your vue folder and it should work. 
+Save your files and check your work by running both your api with visual studio and you client app using the command npm run build form the form within your Vue folder and it should work. For more detail on why this works all this works feel free to check out the youtube video microsoft put out on Web Apis in dot net https://youtu.be/aIkpVzqLuhA
