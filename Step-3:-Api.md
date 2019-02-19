@@ -320,7 +320,7 @@ namespace WebApplication3.Data
     }
 
 }
-``
+```
 
 Right click onto the controls folder and go to add then click on controller
 
